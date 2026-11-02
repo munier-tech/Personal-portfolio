@@ -1,38 +1,57 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from 'react-icons/fi';
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from "react-icons/fi";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const socialLinks = [
-    { icon: FiGithub, href: 'https://github.com/munier-tech?tab=overview&from=2026-05-01&to=2026-05-11', label: 'GitHub' },
-    { icon: FiLinkedin, href: 'https://linkedin.com/in/munir-yusuf-0b0aa9316/?skipRedirect=true', label: 'LinkedIn' },
-    { icon: FiTwitter, href: 'https://twitter.com/munier_tech', label: 'Twitter' },
+    {
+      icon: FiGithub,
+      href: "https://github.com/munier-tech?tab=overview&from=2026-05-01&to=2026-05-11",
+      label: "GitHub",
+    },
+    {
+      icon: FiLinkedin,
+      href: "https://linkedin.com/in/munir-yusuf-0b0aa9316/?skipRedirect=true",
+      label: "LinkedIn",
+    },
+    {
+      icon: FiTwitter,
+      href: "https://twitter.com/munier_tech",
+      label: "Twitter",
+    },
+  ];
+
+  const quickLinks = [
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold gradient-text mb-2">&lt;Muniir /&gt;</h3>
+            <h3 className="text-xl font-bold gradient-text mb-2">
+              &lt;Muniir /&gt;
+            </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">
               Full Stack Developer | Building amazing digital experiences
             </p>
           </motion.div>
 
-          {/* Quick Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,21 +60,19 @@ export default function Footer() {
           >
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              {['Home', 'Projects', 'Contact'].map((link) => (
-                <li key={link}>
-                  <motion.button
-                    onClick={() => document.getElementById(link.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })}
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
                     className="hover:text-primary transition-colors"
-                    whileHover={{ x: 4 }}
                   >
-                    {link}
-                  </motion.button>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </motion.div>
 
-          {/* Social Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -72,6 +89,8 @@ export default function Footer() {
                   whileHover={{ scale: 1.2, rotate: 5 }}
                   whileTap={{ scale: 0.9 }}
                   className="p-2 rounded-lg glass-effect hover:glow-effect transition-all"
+                  target="_blank"
+                  rel="noreferrer"
                 >
                   <Icon size={20} className="text-primary" />
                 </motion.a>
@@ -80,7 +99,6 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        {/* Divider */}
         <motion.div
           className="h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-8"
           initial={{ scaleX: 0 }}
@@ -89,7 +107,6 @@ export default function Footer() {
           transition={{ duration: 1 }}
         />
 
-        {/* Bottom Section */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <motion.p
             className="text-sm text-slate-600 dark:text-slate-400 text-center md:text-left"

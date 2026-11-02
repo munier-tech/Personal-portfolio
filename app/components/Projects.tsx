@@ -1,50 +1,106 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { FiExternalLink, FiGithub } from 'react-icons/fi';
+import { motion } from "framer-motion";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
 
 interface Project {
   id: number;
   title: string;
   description: string;
   tags: string[];
-  imageUrl?: string;
   liveUrl?: string;
   githubUrl?: string;
 }
 
+const skillGroups = [
+  {
+    title: "Programming languages",
+    items: ["JavaScript", "Python", "HTML5", "CSS3", "SQL"],
+  },
+  {
+    title: "Frontend development",
+    items: ["React.js", "Tailwind CSS", "Responsive design", "UI development"],
+  },
+  {
+    title: "Backend development",
+    items: ["Node.js", "Express.js", "Flask", "REST APIs", "Authentication"],
+  },
+  {
+    title: "Databases and ORM",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Prisma ORM"],
+  },
+  {
+    title: "IT and networking",
+    items: [
+      "IT support",
+      "System troubleshooting",
+      "Networking fundamentals",
+      "Software installation",
+    ],
+  },
+  {
+    title: "Development tools",
+    items: ["Git", "GitHub", "VS Code", "Vercel", "Neon PostgreSQL"],
+  },
+];
+
+const experiences = [
+  {
+    title: "IT & Software Development Intern",
+    company: "Maansoor",
+    period: "September 2026 – Present",
+    bullets: [
+      "Participating in software development activities.",
+      "Performing IT technical support tasks.",
+      "Gaining practical networking experience.",
+      "Assisting with technical troubleshooting and IT operations.",
+    ],
+  },
+  {
+    title: "Business IT Manager & Software Engineer",
+    company: "Odey Cafeteria",
+    period: "2025–2026",
+    bullets: [
+      "Supported business operations and customer service.",
+      "Assisted customers and handled front-desk responsibilities.",
+      "Contributed to daily operational activities.",
+      "Combined business operations experience with software engineering knowledge.",
+    ],
+  },
+];
+
 const projects: Project[] = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    description: 'Full-stack e-commerce solution with real-time inventory management, payment processing, and admin dashboard.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-    liveUrl: 'https://nex-tjs-ecommerce-shop.vercel.app/blog',
-    githubUrl: 'https://github.com/munier-tech/NEXTjs-EcommerceShop',
+    title: "Hargeisa iPhone Center Management System",
+    description:
+      "A business management system for managing mobile phone center operations, customers, inventory, repairs, and related services.",
+    tags: ["Python", "Flask", "PostgreSQL", "SQLite", "JavaScript"],
+    githubUrl: "https://github.com/munier-tech",
   },
   {
     id: 2,
-    title: 'School Management App',
-    description: ' School management tool with real-time schedule updates,  and progress tracking.',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'WebSocket'],
-    liveUrl: '',
-    githubUrl: 'https://github.com/munier-tech/quranic-management-system',
+    title: "AL-QIYAM — Qur'anic Academy Management System",
+    description:
+      "A school management solution covering student registration, teacher management, class allocation, attendance, Qur'an memorization tracking, and parent notifications.",
+    tags: ["MongoDB", "Express.js", "React", "Node.js"],
+    githubUrl: "https://github.com/munier-tech",
   },
   {
     id: 3,
-    title: 'Analytics Dashboard',
-    description: 'Interactive analytics dashboard with data visualization, real-time metrics, and customizable reports.',
-    tags: ['React', 'D3.js', 'Firebase', 'Tailwind CSS'],
-    liveUrl: '#',
-    githubUrl: '#',
+    title: "Casri Management System",
+    description:
+      "A full-stack management application developed using the MERN stack for operational workflows and data management.",
+    tags: ["MongoDB", "Express.js", "React", "Node.js"],
+    githubUrl: "https://github.com/munier-tech",
   },
   {
     id: 4,
-    title: 'HornSolution',
-    description: 'Social networking platform with user authentication, real-time messaging, and feed optimization.',
-    tags: ['React Native', 'Firebase', 'Redux', 'Socket.io'],
-    liveUrl: 'https://www.hornsolution.com/',
-    githubUrl: '#',
+    title: "Business Management Dashboard",
+    description:
+      "A dashboard and management system design for tracking workflows, business operations, and reporting in a modern interface.",
+    tags: ["React", "Tailwind CSS", "JavaScript", "Dashboard"],
+    githubUrl: "https://github.com/munier-tech",
   },
 ];
 
@@ -54,7 +110,7 @@ export default function Projects() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.15,
       },
     },
   };
@@ -69,9 +125,88 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-20 px-6 bg-slate-50 dark:bg-slate-950/50">
+    <section
+      id="projects"
+      className="py-20 px-6 bg-slate-50 dark:bg-slate-950/50"
+    >
       <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
+        <motion.div
+          id="skills"
+          className="mb-20"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
+            Technical Skills
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-8">
+            My technical capabilities
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {skillGroups.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-2xl glass-effect border border-slate-200/80 dark:border-slate-700/80 p-6"
+              >
+                <h3 className="text-lg font-semibold mb-4 text-primary">
+                  {group.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm border border-primary/20"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          id="experience"
+          className="mb-20"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
+            Professional Experience
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-8">Experience</h2>
+          <div className="space-y-6">
+            {experiences.map((experience) => (
+              <div
+                key={experience.title}
+                className="rounded-2xl glass-effect border border-slate-200/80 dark:border-slate-700/80 p-6"
+              >
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+                  <div>
+                    <h3 className="text-2xl font-bold">{experience.title}</h3>
+                    <p className="text-primary font-medium">
+                      {experience.company}
+                    </p>
+                  </div>
+                  <span className="text-sm text-slate-500 dark:text-slate-400">
+                    {experience.period}
+                  </span>
+                </div>
+                <ul className="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-300">
+                  {experience.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
         <motion.div
           className="mb-16 text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -79,14 +214,18 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-primary font-semibold mb-2">Featured Work</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">My Projects</h2>
+          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
+            Projects
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Selected projects
+          </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Here are some of my recent projects that showcase my skills and experience.
+            Full-stack applications, management systems, and technology
+            solutions built for business operations and digital workflows.
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
           variants={containerVariants}
@@ -102,17 +241,19 @@ export default function Projects() {
               className="group h-full"
             >
               <div className="h-full rounded-xl glass-effect hover:glow-effect transition-all duration-300 overflow-hidden flex flex-col">
-                {/* Project Header */}
                 <div className="h-40 md:h-48 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center relative overflow-hidden">
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-10"
                     animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                    transition={{
+                      duration: 20,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
                   />
                   <div className="text-6xl text-primary/30">{project.id}</div>
                 </div>
 
-                {/* Project Content */}
                 <div className="p-6 flex-grow flex flex-col">
                   <h3 className="text-xl font-bold mb-2 group-hover:gradient-text transition-all">
                     {project.title}
@@ -121,7 +262,6 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag, idx) => (
                       <span
@@ -133,13 +273,14 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {/* Links */}
                   <div className="flex gap-4 pt-4 border-t border-slate-200 dark:border-slate-700">
                     {project.liveUrl && (
                       <motion.a
                         href={project.liveUrl}
                         className="flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary"
                         whileHover={{ x: 4 }}
+                        target="_blank"
+                        rel="noreferrer"
                       >
                         Live <FiExternalLink size={16} />
                       </motion.a>
@@ -149,6 +290,8 @@ export default function Projects() {
                         href={project.githubUrl}
                         className="flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary"
                         whileHover={{ x: 4 }}
+                        target="_blank"
+                        rel="noreferrer"
                       >
                         GitHub <FiGithub size={16} />
                       </motion.a>

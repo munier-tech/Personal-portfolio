@@ -1,26 +1,31 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
-import { useTheme } from 'next-themes';
-import { motion } from 'framer-motion';
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
+import { FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
+import { useTheme } from "next-themes";
+import { motion } from "framer-motion";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const menuItems = ['Home', 'Projects', 'Contact'];
-
-  const handleScroll = (section: string) => {
-    const element = document.getElementById(section.toLowerCase());
-    element?.scrollIntoView({ behavior: 'smooth' });
-    setIsOpen(false);
-  };
+  const menuItems = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Skills", href: "/skills" },
+    { label: "Experience", href: "/experience" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/contact" },
+  ];
 
   return (
     <motion.nav
@@ -30,49 +35,60 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <motion.div
-          className="text-2xl font-bold gradient-text"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          onClick={() => setIsOpen(false)}
         >
-          &lt;Muniir /&gt;
-        </motion.div>
+          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-slate-300/70 bg-white/60 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+            <Image
+              src="/images.png"
+              alt="Brand icon"
+              width={40}
+              height={40}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </Link>
 
-        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
-          {menuItems.map((item) => (
-            <motion.button
-              key={item}
-              onClick={() => handleScroll(item)}
-              className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {item}
-            </motion.button>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`transition-colors ${
+                  isActive
+                    ? "text-primary font-semibold"
+                    : "text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           {mounted && (
             <motion.button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-lg glass-effect hover:glow-effect transition-all"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
+              {theme === "dark" ? <FiSun size={20} /> : <FiMoon size={20} />}
             </motion.button>
           )}
         </div>
 
-        {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center gap-4">
           {mounted && (
             <motion.button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-lg glass-effect"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
+              {theme === "dark" ? <FiSun size={20} /> : <FiMoon size={20} />}
             </motion.button>
           )}
           <button
@@ -84,23 +100,29 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <motion.div
-        className={`md:hidden overflow-hidden glass-effect border-t ${isOpen ? 'max-h-64' : 'max-h-0'}`}
-        animate={{ maxHeight: isOpen ? 256 : 0 }}
+        className={`md:hidden overflow-hidden glass-effect border-t ${isOpen ? "max-h-64" : "max-h-0"}`}
+        animate={{ maxHeight: isOpen ? 280 : 0 }}
         transition={{ duration: 0.3 }}
       >
         <div className="p-6 flex flex-col gap-4">
-          {menuItems.map((item) => (
-            <motion.button
-              key={item}
-              onClick={() => handleScroll(item)}
-              className="text-left text-slate-700 dark:text-slate-300 hover:text-primary transition-colors"
-              whileHover={{ x: 10 }}
-            >
-              {item}
-            </motion.button>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className={`text-left ${
+                  isActive
+                    ? "text-primary font-semibold"
+                    : "text-slate-700 dark:text-slate-300 hover:text-primary transition-colors"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </motion.div>
     </motion.nav>

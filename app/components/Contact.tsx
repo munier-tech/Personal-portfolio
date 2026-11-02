@@ -49,8 +49,8 @@ export default function Contact() {
     {
       icon: FiMapPin,
       label: "Location",
-      value: "Hargeisa, Somalia",
-      href: "#",
+      value: "Hargeisa, Somaliland",
+      href: "https://maps.google.com/?q=Hargeisa, Somaliland",
     },
   ];
 
@@ -65,13 +65,16 @@ export default function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-primary font-semibold mb-2">Get In Touch</p>
+          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
+            Contact
+          </p>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Let&apos;s Work Together
+            Let&apos;s build something reliable together
           </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Have a project in mind? I&apos;d love to hear about it. Feel free to
-            reach out!
+            I&apos;m open to full-stack development opportunities, IT support
+            roles, and business technology projects that combine practical
+            problem solving with clean software delivery.
           </p>
         </motion.div>
 
@@ -184,6 +187,8 @@ export default function Contact() {
               <motion.a
                 key={idx}
                 href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noreferrer" : undefined}
                 whileHover={{ x: 8 }}
                 className="flex items-start gap-4 group cursor-pointer"
               >
@@ -201,7 +206,6 @@ export default function Contact() {
               </motion.a>
             ))}
 
-            {/* Quick Note */}
             <motion.div
               className="p-6 rounded-lg glass-effect border border-primary/20"
               initial={{ opacity: 0 }}
@@ -210,8 +214,9 @@ export default function Contact() {
               transition={{ delay: 0.6 }}
             >
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                I typically respond within 24 hours. Looking forward to
-                connecting with you!
+                GitHub: github.com/munier-tech <br />
+                LinkedIn: Munir Yusuf <br />
+                Portfolio: munir-dev.vercel.app
               </p>
             </motion.div>
           </motion.div>
