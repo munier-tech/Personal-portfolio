@@ -28,25 +28,24 @@ const experiences = [
 export default function ExperiencePage() {
   return (
     <PageLayout>
-      <section className="px-6 py-20">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
-            Experience
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-10">
-            Professional experience
-          </h1>
-
-          <div className="space-y-8">
-            {experiences.map((experience) => (
-              <div
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 border-b border-ink/10 pb-8 dark:border-white/10">
+            <p className="section-kicker mb-5">03 / Field notes</p>
+            <h1 className="text-5xl font-black tracking-tight md:text-7xl">Professional experience.</h1>
+          </div>
+          <div className="border-t border-ink/10 dark:border-white/10">
+            {experiences.map((experience, index) => (
+              <article
                 key={experience.title}
-                className="rounded-2xl glass-effect border border-slate-200/80 dark:border-slate-700/80 p-6 md:p-8"
+                className="grid border-b border-ink/10 py-8 md:grid-cols-[120px_1fr] md:py-12 dark:border-white/10"
               >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
+                <p className="mb-5 font-mono text-xs text-muted md:mb-0">EX/{String(index + 1).padStart(2, "0")}</p>
+                <div>
+                <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-start">
                   <div>
-                    <h2 className="text-2xl font-bold">{experience.title}</h2>
-                    <p className="text-primary font-medium mt-1">
+                    <h2 className="text-2xl font-bold md:text-3xl">{experience.title}</h2>
+                    <p className="mt-2 font-bold text-primary">
                       {experience.company}
                     </p>
                   </div>
@@ -61,6 +60,7 @@ export default function ExperiencePage() {
                   ))}
                 </ul>
               </div>
+              </article>
             ))}
           </div>
         </div>

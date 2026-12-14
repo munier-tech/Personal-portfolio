@@ -36,15 +36,15 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <footer className="border-t border-ink/10 bg-[#edf0e8] dark:border-white/10 dark:bg-[#070b16]">
+      <div className="mx-auto max-w-7xl px-5 py-12 md:px-8">
+        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold gradient-text mb-2">
+            <h3 className="mb-3 text-2xl font-black tracking-tight">
               &lt;Muniir /&gt;
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">

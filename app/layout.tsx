@@ -3,9 +3,9 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Full Stack Developer Portfolio",
+  title: "Muniir Maxamed Yuusuf — Full-Stack Software Engineer",
   description:
-    "Welcome to my developer portfolio showcasing in my projects and skills",
+    "Portfolio of Muniir Maxamed Yuusuf, a full-stack software engineer and IT specialist.",
   icons: {
     icon: "/images.png",
   },

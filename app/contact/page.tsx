@@ -56,16 +56,15 @@ export default function ContactPage() {
 
   return (
     <PageLayout>
-      <section className="px-6 py-20">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-primary font-semibold mb-2 uppercase tracking-[0.2em] text-xs">
-            Contact
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-10">
-            Let&apos;s build something reliable together
-          </h1>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 border-b border-ink/10 pb-8 dark:border-white/10">
+            <p className="section-kicker mb-5">05 / Contact</p>
+            <h1 className="max-w-5xl text-5xl font-black leading-[0.95] tracking-tight md:text-7xl">
+              Let&apos;s build something reliable.
+            </h1>
+          </div>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -87,7 +86,7 @@ export default function ContactPage() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg glass-effect focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full border border-ink/15 bg-white px-4 py-3 text-ink focus:border-primary focus:outline-none dark:border-white/15 dark:bg-white/5 dark:text-white"
                     placeholder="John Doe"
                   />
                 </div>
@@ -107,7 +106,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg glass-effect focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full border border-ink/15 bg-white px-4 py-3 text-ink focus:border-primary focus:outline-none dark:border-white/15 dark:bg-white/5 dark:text-white"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -127,7 +126,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 rounded-lg glass-effect focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-all"
+                    className="w-full resize-none border border-ink/15 bg-white px-4 py-3 text-ink focus:border-primary focus:outline-none dark:border-white/15 dark:bg-white/5 dark:text-white"
                     placeholder="Tell me about your project..."
                   />
                 </div>
@@ -137,7 +136,7 @@ export default function ContactPage() {
                   whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={isLoading}
-                  className="w-full px-8 py-3 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold hover:shadow-lg hover:glow-effect disabled:opacity-50 transition-all"
+                  className="w-full border border-primary bg-primary px-8 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isLoading
                     ? "Sending..."
@@ -146,6 +145,9 @@ export default function ContactPage() {
                       : "Send Message"}
                 </motion.button>
               </form>
+              <p className="mt-4 font-mono text-xs leading-5 text-muted">
+                DEMO FORM — no email is sent from this interface.
+              </p>
             </motion.div>
 
             <motion.div

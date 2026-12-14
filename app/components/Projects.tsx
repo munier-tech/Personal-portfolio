@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiArrowRight } from "react-icons/fi";
+import Image from "next/image";
+import Link from "next/link";
 
 interface Project {
   id: number;
@@ -10,6 +12,9 @@ interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  detailsUrl?: string;
+  image?: string;
+  category?: string;
 }
 
 const skillGroups = [
@@ -70,6 +75,18 @@ const experiences = [
 ];
 
 const projects: Project[] = [
+  {
+    id: 0,
+    title: "GIMS",
+    description:
+      "Government Institutional Management System — a full-stack platform for employee records, departments, document approvals, attendance, reporting, and role-based administration.",
+    tags: ["Go", "Gin", "GORM", "PostgreSQL", "React", "Vite"],
+    githubUrl:
+      "https://github.com/munier-tech/Government-Institutional-Management-System-GIMS-.git",
+    detailsUrl: "/projects/gims",
+    image: "/projects/gims-reports.png",
+    category: "Government & Institutional Management",
+  },
   {
     id: 1,
     title: "Hargeisa iPhone Center Management System",
@@ -242,19 +259,36 @@ export default function Projects() {
             >
               <div className="h-full rounded-xl glass-effect hover:glow-effect transition-all duration-300 overflow-hidden flex flex-col">
                 <div className="h-40 md:h-48 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center relative overflow-hidden">
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-10"
-                    animate={{ rotate: [0, 360] }}
-                    transition={{
-                      duration: 20,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
-                  <div className="text-6xl text-primary/30">{project.id}</div>
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} project screenshot`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <>
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-10"
+                        animate={{ rotate: [0, 360] }}
+                        transition={{
+                          duration: 20,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                      />
+                      <div className="text-6xl text-primary/30">{project.id}</div>
+                    </>
+                  )}
                 </div>
 
                 <div className="p-6 flex-grow flex flex-col">
+                  {project.category && (
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-2">
+                      {project.category}
+                    </p>
+                  )}
                   <h3 className="text-xl font-bold mb-2 group-hover:gradient-text transition-all">
                     {project.title}
                   </h3>
@@ -274,6 +308,16 @@ export default function Projects() {
                   </div>
 
                   <div className="flex gap-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                    {project.detailsUrl && (
+                      <motion.div whileHover={{ x: 4 }}>
+                        <Link
+                          href={project.detailsUrl}
+                          className="flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary"
+                        >
+                          View Details <FiArrowRight size={16} />
+                        </Link>
+                      </motion.div>
+                    )}
                     {project.liveUrl && (
                       <motion.a
                         href={project.liveUrl}

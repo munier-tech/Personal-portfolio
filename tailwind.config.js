@@ -7,11 +7,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#6366f1',
-        secondary: '#8b5cf6',
-        accent: '#ec4899',
-        dark: '#0f172a',
-        light: '#f8fafc',
+        primary: '#315efb',
+        secondary: '#1d9a69',
+        accent: '#ff8358',
+        dark: '#0a1020',
+        light: '#f6f7f2',
+        ink: '#172033',
+        muted: '#667085',
       },
       animation: {
         fadeIn: 'fadeIn 0.5s ease-in',

@@ -29,18 +29,18 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className="fixed top-0 w-full z-50 glass-effect border-b"
+      className="fixed top-0 z-50 w-full border-b border-ink/10 bg-light/95 backdrop-blur-md dark:border-white/10 dark:bg-dark/95"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
         <Link
           href="/"
           className="flex items-center gap-3"
           onClick={() => setIsOpen(false)}
         >
-          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-slate-300/70 bg-white/60 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+          <div className="relative h-11 w-11 overflow-hidden border border-ink/15 bg-white dark:border-white/15 dark:bg-slate-900">
             <Image
               src="/images.png"
               alt="Brand icon"
@@ -49,9 +49,12 @@ export default function Navbar() {
               className="h-full w-full object-cover"
             />
           </div>
+          <span className="hidden text-sm font-black tracking-tight sm:block">
+            MUNIIR<span className="text-primary">.</span>
+          </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-7 md:flex">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -60,10 +63,12 @@ export default function Navbar() {
                 href={item.href}
                 className={`transition-colors ${
                   isActive
-                    ? "text-primary font-semibold"
-                    : "text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
+                    ? "text-primary dark:text-blue-300"
+                    : "text-ink/70 hover:text-primary dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
+                <span className="font-mono text-[10px] text-muted/70">0{menuItems.indexOf(item) + 1}</span>
+                {" "}
                 {item.label}
               </Link>
             );
@@ -71,7 +76,8 @@ export default function Navbar() {
           {mounted && (
             <motion.button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-lg glass-effect hover:glow-effect transition-all"
+              className="grid h-10 w-10 place-items-center border border-ink/15 bg-white text-ink hover:border-primary dark:border-white/15 dark:bg-white/5 dark:text-white"
+              aria-label="Toggle color theme"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -85,6 +91,7 @@ export default function Navbar() {
             <motion.button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-lg glass-effect"
+              aria-label="Toggle color theme"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -94,6 +101,9 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="p-2 rounded-lg glass-effect"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
           </button>
@@ -101,6 +111,7 @@ export default function Navbar() {
       </div>
 
       <motion.div
+        id="mobile-navigation"
         className={`md:hidden overflow-hidden glass-effect border-t ${isOpen ? "max-h-64" : "max-h-0"}`}
         animate={{ maxHeight: isOpen ? 280 : 0 }}
         transition={{ duration: 0.3 }}
